@@ -1,0 +1,7 @@
+# Example: send every 30 minutes, Monday-Friday, 09:00-17:30 Asia/Shanghai.
+# Edit /ABS/PATH, create wecom-test/.env, then install with:
+# crontab wecom-test/crontab.example
+#
+# wecom-test/.env should define WECOM_WEBHOOK_URL or WECOM_BOT_KEY.
+
+*/30 9-17 * * 1-5 cd /ABS/PATH/duo-wecom/wecom-test && uv run --env-file .env python wecom_bot_timer.py --once --message 'WeCom timer test'
